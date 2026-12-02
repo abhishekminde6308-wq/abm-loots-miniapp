@@ -167,6 +167,25 @@ nav button.active{color:var(--gold);background:linear-gradient(180deg,rgba(255,1
 .toast{bottom:calc(90px + env(safe-area-inset-bottom));background:#28251e;border-color:#8b6c24;box-shadow:0 8px 25px #0008;font-size:12px}
 @media(min-width:390px){.page{padding-left:18px;padding-right:18px}.headline{font-size:27px}}
 
+
+/* Consistent page canvas and aligned section headers */
+body{background-color:#101010}
+.app{background:transparent}
+.page{background:transparent;margin-top:-27px;padding-top:0}
+.page.active{min-height:calc(100vh - 150px)}
+.section-heading{
+ min-height:92px;padding:19px 3px 17px;margin:0 0 2px;
+ align-items:center;box-sizing:border-box;
+}
+.section-heading>div:first-child{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.section-heading h2{margin:5px 0 4px;line-height:1.18}
+.section-heading p{line-height:1.45}
+.heading-icon{flex:0 0 48px}
+#refer .section-heading,#profile .section-heading,#history .section-heading,#earn .section-heading{margin-bottom:2px}
+.avatar{overflow:hidden;display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.avatar.has-photo{padding:0;border:2px solid rgba(255,202,53,.65);background:#1c1c1c}
+
 </style></head>
 <body><div class="app">
 <header><div class="top"><div class="brand">ABM <span>LOOTS</span></div><div class="tag">OFFICIAL APP</div></div><div class="greet">WELCOME BACK</div><div class="headline" id="welcome">Earn more. Keep growing.</div></header>
@@ -194,10 +213,10 @@ nav button.active{color:var(--gold);background:linear-gradient(180deg,rgba(255,1
  <div class="stats"><div class="stat"><b id="verifiedCount">0</b><small>VERIFIED</small></div><div class="stat"><b id="pendingCount">0</b><small>PENDING</small></div><div class="stat"><b id="refEarned">₹0</b><small>REFERRAL EARNED</small></div></div>
  <div class="title">Referral Tracker</div><div class="card" id="tracker"><p class="muted">No referrals to show yet. Referral statuses will appear here after backend connection.</p></div>
  <div class="title">Referral Milestones</div><p class="muted">Each level can be claimed once. After any milestone claim, the next claim unlocks after 24 hours.</p><div id="milestones"></div>
- <div class="blind"><div class="box">🎁</div><h3>LEVEL 9 · BLIND BOX</h3><p class="muted">Unlock at 130 verified referrals. Random reward ₹100–₹200.</p><div class="reward" id="blindReward">₹100–₹200</div><button class="claim" id="blindClaim" onclick="claimMilestone(9)">CLAIM BLIND BOX</button><p class="muted" id="blindTimer"></p></div>
+ <div class="blind"><div class="box">🎁</div><h3>SPECIAL REWARD · BLIND BOX</h3><p class="muted">Complete all 6 levels and invite 50 more verified friends. Unlock at 250 total verified referrals.</p><div class="reward" id="blindReward">₹100–₹200</div><button class="claim" id="blindClaim" onclick="claimMilestone(7)">CLAIM BLIND BOX</button><p class="muted" id="blindTimer"></p></div>
 </section>
 <section class="page" id="history"><div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Transaction History</h2><p>Track your earnings and withdrawal requests</p></div><div class="heading-icon">▤</div></div><div class="tabs"><button class="tab active" id="wTab" onclick="showHistory('withdraw')">Withdrawals</button><button class="tab" id="eTab" onclick="showHistory('earn')">Earnings</button></div><div class="card"><div id="historyList"><p class="muted">No withdrawal history yet.</p></div></div></section>
-<section class="page" id="profile"><div class="section-heading"><div><span class="eyebrow">ACCOUNT CENTRE</span><h2>My Profile</h2><p>Manage your ABM LOOTS account</p></div><div class="heading-icon">♙</div></div><div class="card profile"><div class="avatar">👑</div><div class="pname" id="profileName">ABM LOOTS Member</div><div class="pid" id="profileId">Telegram ID: Not available</div><div class="profile-balance"><div class="label">AVAILABLE BALANCE</div><h2 id="profileBalance">₹0.00</h2></div></div><div class="stats"><div class="stat"><b id="totalEarned">₹0</b><small>TOTAL EARNINGS</small></div><div class="stat"><b id="totalWithdrawn">₹0</b><small>WITHDRAWN</small></div><div class="stat"><b id="totalReferrals">0</b><small>REFERRALS</small></div></div><div class="title">My Account</div><div class="card">
+<section class="page" id="profile"><div class="section-heading"><div><span class="eyebrow">ACCOUNT CENTRE</span><h2>My Profile</h2><p>Manage your ABM LOOTS account</p></div><div class="heading-icon">♙</div></div><div class="card profile"><div class="avatar" id="profileAvatar">👤</div><div class="pname" id="profileName">ABM LOOTS Member</div><div class="pid" id="profileId">Telegram ID: Not available</div><div class="profile-balance"><div class="label">AVAILABLE BALANCE</div><h2 id="profileBalance">₹0.00</h2></div></div><div class="stats"><div class="stat"><b id="totalEarned">₹0</b><small>TOTAL EARNINGS</small></div><div class="stat"><b id="totalWithdrawn">₹0</b><small>WITHDRAWN</small></div><div class="stat"><b id="totalReferrals">0</b><small>REFERRALS</small></div></div><div class="title">My Account</div><div class="card">
  <div class="menurow" onclick="openSub('history')">Withdrawal History <span>›</span></div><div class="menurow" onclick="openSub('edit')">Edit Profile <span>›</span></div><div class="menurow" onclick="openSub('payment')">Payment Methods <span>›</span></div><div class="menurow" onclick="openSub('help')">Help & Support <span>›</span></div>
  </div></section>
 <section class="page" id="sub">
@@ -213,7 +232,8 @@ const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderC
 const user=tg?.initDataUnsafe?.user||null,uid=user?.id?String(user.id):'demo-user',storeKey='abm_loots_demo_'+uid;
 const defaults={balance:0,earned:0,withdrawn:0,verified:0,pending:0,referrals:[],claimed:[],lastMilestoneClaim:0,lastDaily:0,withdrawals:[],earnings:[],methods:[],name:user?.first_name||'ABM LOOTS Member',username:user?.username||''};
 let data;try{data={...defaults,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){data={...defaults}}
-const tiers=[{n:6,r:16},{n:13,r:55},{n:21,r:95},{n:31,r:165},{n:41,r:215},{n:55,r:295},{n:85,r:350},{n:100,r:500},{n:130,r:'BLIND BOX'}];
+data.claimed=(Array.isArray(data.claimed)?data.claimed:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=7);
+const tiers=[{n:5,r:10},{n:15,r:25},{n:35,r:55},{n:70,r:100},{n:150,r:140},{n:200,r:200}];
 const money=n=>'₹'+Number(n||0).toFixed(2);let selectedMethod=0;
 function save(){localStorage.setItem(storeKey,JSON.stringify(data));render()}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2500)}
@@ -243,9 +263,39 @@ function copyRef(){let v=refUrl();if(navigator.clipboard)navigator.clipboard.wri
 function shareRef(){let v=refUrl();if(tg?.openTelegramLink)tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(v)+'&text='+encodeURIComponent('Join ABM LOOTS and earn rewards!'));else if(navigator.share)navigator.share({title:'ABM LOOTS',text:'Join ABM LOOTS and earn rewards!',url:v});else copyRef()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderTracker(){let el=document.getElementById('tracker');if(!data.referrals.length){el.innerHTML='<p class="muted">You have no tracked referrals yet.</p><p class="muted">Share your personal referral link. A referral will appear here after the server confirms channel joining and verification.</p><button class="outline" onclick="copyRef()">COPY REFERRAL LINK</button>';return}el.innerHTML=data.referrals.map(r=>'<div class="item"><div><b>'+esc(r.name||'Telegram User')+'</b><small>'+esc(r.date||'')+'</small></div><b>'+esc(r.status)+'</b></div>').join('')}
-function renderMilestones(){let el=document.getElementById('milestones');if(!el)return;let locked=Date.now()-data.lastMilestoneClaim<86400000,remaining=86400000-(Date.now()-data.lastMilestoneClaim);el.innerHTML=tiers.slice(0,8).map((t,i)=>{let level=i+1,done=data.claimed.includes(level),eligible=data.verified>=t.n;return '<div class="level"><div class="leveltop"><b>LEVEL '+level+' · '+t.n+' VERIFIED REFERRALS</b><span class="reward">₹'+t.r+'</span></div><p>'+(done?'Reward already claimed':eligible?'Milestone unlocked!':'Invite '+(t.n-data.verified)+' more verified friends')+'</p><div class="bar"><i style="width:'+Math.min(100,data.verified/t.n*100)+'%"></i></div><div class="levelbottom"><span class="muted">'+data.verified+'/'+t.n+' verified</span><button class="claim" '+(!eligible||done||locked?'disabled':'')+' onclick="claimMilestone('+level+')">'+(done?'CLAIMED':locked?'LOCKED '+fmt(remaining):eligible?'CLAIM':'LOCKED')+'</button></div></div>'}).join('');updateBlind()}
-function updateBlind(){let b=document.getElementById('blindClaim');if(!b)return;let done=data.claimed.includes(9),eligible=data.verified>=130,locked=Date.now()-data.lastMilestoneClaim<86400000,remaining=86400000-(Date.now()-data.lastMilestoneClaim);b.disabled=done||!eligible||locked;b.textContent=done?'CLAIMED':locked?'LOCKED':eligible?'OPEN BLIND BOX':'LOCKED · 130 REFERRALS';blindTimer.textContent=locked?'Next milestone claim in '+fmt(remaining):eligible?'Your Blind Box is unlocked.':'Unlock at 130 verified referrals.'}
-function claimMilestone(level){let t=tiers[level-1];if(data.claimed.includes(level)){toast('Already claimed.');return}if(data.verified<t.n){toast('Milestone not reached yet.');return}if(Date.now()-data.lastMilestoneClaim<86400000){toast('24-hour claim cooldown is active.');return}let amount=level===9?Math.floor(Math.random()*101)+100:t.r;data.claimed.push(level);data.lastMilestoneClaim=Date.now();addEarning(amount,'Referral Milestone Level '+level);if(level===9)blindReward.textContent=money(amount);toast('Milestone reward '+money(amount)+' credited!');renderMilestones()}
+function renderMilestones(){
+ let el=document.getElementById('milestones');if(!el)return;
+ let locked=Date.now()-data.lastMilestoneClaim<86400000,remaining=Math.max(0,86400000-(Date.now()-data.lastMilestoneClaim));
+ el.innerHTML=tiers.map((t,i)=>{
+  let level=i+1,done=data.claimed.includes(level),eligible=data.verified>=t.n;
+  return '<div class="level"><div class="leveltop"><b>LEVEL '+level+' · '+t.n+' VERIFIED REFERRALS</b><span class="reward">₹'+t.r+'</span></div><p>'+(done?'Reward already claimed':eligible?'Milestone unlocked!':'Invite '+Math.max(0,t.n-data.verified)+' more verified friends')+'</p><div class="bar"><i style="width:'+Math.min(100,data.verified/t.n*100)+'%"></i></div><div class="levelbottom"><span class="muted">'+Math.min(data.verified,t.n)+'/'+t.n+' verified</span><button class="claim" '+(!eligible||done||locked?'disabled':'')+' onclick="claimMilestone('+level+')">'+(done?'CLAIMED':locked?'LOCKED '+fmt(remaining):eligible?'CLAIM':'LOCKED')+'</button></div></div>';
+ }).join('');
+ updateBlind();
+}
+function updateBlind(){
+ let b=document.getElementById('blindClaim');if(!b)return;
+ let allLevels=tiers.every((t,i)=>data.claimed.includes(i+1));
+ let eligible=allLevels&&data.verified>=250,done=data.claimed.includes(7);
+ let locked=Date.now()-data.lastMilestoneClaim<86400000,remaining=Math.max(0,86400000-(Date.now()-data.lastMilestoneClaim));
+ b.disabled=done||!eligible||locked;
+ b.textContent=done?'CLAIMED':locked?'LOCKED':eligible?'OPEN BLIND BOX':'LOCKED · 250 REFERRALS';
+ blindTimer.textContent=done?'Blind Box reward claimed.':locked?'Next milestone claim in '+fmt(remaining):eligible?'All 6 levels complete. Your Blind Box is unlocked.':'Complete all 6 levels and reach 250 verified referrals.';
+}
+function claimMilestone(level){
+ if(level===7){
+  let allLevels=tiers.every((t,i)=>data.claimed.includes(i+1));
+  if(!allLevels||data.verified<250){toast('Complete all 6 levels and reach 250 verified referrals.');return}
+  if(data.claimed.includes(7)){toast('Blind Box already claimed.');return}
+  if(Date.now()-data.lastMilestoneClaim<86400000){toast('24-hour claim cooldown is active.');return}
+  let amount=Math.floor(Math.random()*101)+100;
+  data.claimed.push(7);data.lastMilestoneClaim=Date.now();addEarning(amount,'Referral Blind Box');blindReward.textContent=money(amount);toast('Blind Box reward '+money(amount)+' credited!');renderMilestones();return;
+ }
+ let t=tiers[level-1];if(!t){toast('Invalid milestone.');return}
+ if(data.claimed.includes(level)){toast('Already claimed.');return}
+ if(data.verified<t.n){toast('Milestone not reached yet.');return}
+ if(Date.now()-data.lastMilestoneClaim<86400000){toast('24-hour claim cooldown is active.');return}
+ data.claimed.push(level);data.lastMilestoneClaim=Date.now();addEarning(t.r,'Referral Milestone Level '+level);toast('Milestone reward '+money(t.r)+' credited!');renderMilestones();
+}
 function renderMethods(){let el=document.getElementById('savedMethods');if(!el)return;el.innerHTML=data.methods.length?data.methods.map((m,i)=>'<div class="method"><div class="ico">'+(m.type==='UPI'?'₹':'🏦')+'</div><div class="info"><b>'+m.type+'</b><small>'+esc(m.masked)+'</small></div><button class="outline" onclick="removeMethod('+i+')">REMOVE</button></div>').join(''):'<p class="muted">No payment methods saved.</p>'}
 function renderWithdrawMethods(){let el=document.getElementById('withdrawMethods');if(!el)return;el.innerHTML=data.methods.length?data.methods.map((m,i)=>'<div class="method '+(i===selectedMethod?'selected':'')+'" onclick="selectMethod('+i+')"><div class="ico">'+(m.type==='UPI'?'₹':'🏦')+'</div><div class="info"><b>'+m.type+'</b><small>'+esc(m.masked)+'</small></div><span>◉</span></div>').join(''):'<div class="card"><p class="muted">Add a UPI ID or bank account to continue.</p></div>'}
 function selectMethod(i){selectedMethod=i;renderWithdrawMethods()}
@@ -258,6 +308,12 @@ function showHistory(which){wTab.classList.toggle('active',which==='withdraw');e
 function renderProfileWithdrawalHistory(){let el=document.getElementById('profileWithdrawHistory');if(!el)return;el.innerHTML=data.withdrawals.length?data.withdrawals.map(x=>'<div class="item"><div><b>'+esc(x.method||'Withdrawal request')+'</b><small>'+esc(x.date||'')+' · '+esc(x.status||'Pending')+'</small></div><b class="debit">−'+money(x.amount)+'</b></div>').join(''):'<p class="muted">No withdrawal history yet.</p>'}
 function saveProfile(){let n=editName.value.trim();if(!n){toast('Enter your display name.');return}data.name=n;data.username=editUsername.value.trim().replace(/^@/,'');save();toast('Profile updated.');openPage('profile')}
 function redeemGift(){let code=giftCode.value.trim();if(!code){toast('Enter a gift code.');return}toast('Gift code server is not connected yet. No balance was changed.')}
-function render(){homeBalance.textContent=money(data.balance);withdrawBalance.textContent=money(data.balance);profileBalance.textContent=money(data.balance);profileName.textContent=data.name;profileId.textContent='Telegram ID: '+(user?.id||'Not available');totalEarned.textContent=money(data.earned);totalWithdrawn.textContent=money(data.withdrawn);totalReferrals.textContent=data.verified;verifiedCount.textContent=data.verified;pendingCount.textContent=data.pending;refEarned.textContent=money(data.verified*6);welcome.textContent='Hello, '+data.name;renderTracker();renderMethods();renderWithdrawMethods();renderMilestones();renderProfileWithdrawalHistory();updateDaily();updateBackUI()}
+function renderProfileAvatar(){
+ let el=document.getElementById('profileAvatar');if(!el)return;
+ let photo=user?.photo_url;
+ if(photo){el.innerHTML='<img src="'+esc(photo)+'" alt="Telegram profile photo" referrerpolicy="no-referrer" onerror="this.parentElement.textContent=\'👤\'">';el.classList.add('has-photo')}
+ else{el.textContent='👤';el.classList.remove('has-photo')}
+}
+function render(){renderProfileAvatar();homeBalance.textContent=money(data.balance);withdrawBalance.textContent=money(data.balance);profileBalance.textContent=money(data.balance);profileName.textContent=data.name;profileId.textContent='Telegram ID: '+(user?.id||'Not available');totalEarned.textContent=money(data.earned);totalWithdrawn.textContent=money(data.withdrawn);totalReferrals.textContent=data.verified;verifiedCount.textContent=data.verified;pendingCount.textContent=data.pending;refEarned.textContent=money(data.verified*6);welcome.textContent='Hello, '+data.name;renderTracker();renderMethods();renderWithdrawMethods();renderMilestones();renderProfileWithdrawalHistory();updateDaily();updateBackUI()}
 refLink.textContent=refUrl();render();showHistory('withdraw');setInterval(()=>{updateDaily();renderMilestones()},1000);
 </script></body></html>
