@@ -186,6 +186,73 @@ body{background-color:#101010}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .avatar.has-photo{padding:0;border:2px solid rgba(255,202,53,.65);background:#1c1c1c}
 
+
+/* FINAL LAYOUT POLISH — consistent page separation and mobile-safe spacing */
+:root{
+ --bg:#101010;--card:#1d1d1d;--line:#39342a;--gold:#ffca35;--muted:#a8a8a8;
+}
+html,body{min-height:100%;background-color:var(--bg)}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom));overflow-x:hidden}
+.app{width:100%;max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden;overflow-y:visible}
+header{
+ position:relative;z-index:2;display:block;width:100%;
+ padding:20px 20px 34px;margin:0;
+ border-radius:0 0 28px 28px;
+}
+.top{min-height:38px}
+.greet{margin-top:23px}
+.headline{margin-top:7px;line-height:1.2}
+.page{
+ display:none;position:relative;z-index:1;
+ width:100%;margin:0!important;padding:20px 16px 24px!important;
+}
+.page.active{display:block;animation:pageIn .18s ease-out}
+#home.page.active,#earn.page.active,#refer.page.active,#history.page.active,#profile.page.active{
+ margin-top:0!important;padding-top:20px!important
+}
+.section-heading{
+ min-height:70px;margin:0 0 14px!important;padding:0 2px 10px!important;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.section-heading>div:first-child{min-width:0;flex:1}
+.section-heading h2{font-size:23px;line-height:1.18;margin:5px 0 4px}
+.section-heading p{font-size:12px;line-height:1.45;margin:0}
+.heading-icon{width:46px;height:46px;flex:0 0 46px}
+.page>.back{margin:0 0 14px}
+.page>.card:first-child,.page>.refhero:first-child{margin-top:0}
+.card,.tile,.level,.refhero,.blind{border-radius:17px}
+.card{padding:16px;margin-bottom:13px}
+.refhero{padding:17px;margin-bottom:13px}
+.refhero h2{font-size:clamp(23px,6vw,29px);line-height:1.15}
+.refurl{font-size:11px;line-height:1.5;overflow-wrap:anywhere;white-space:normal;min-height:48px;display:flex;align-items:center;padding:12px}
+.stats{gap:8px;margin:13px 0}
+.stat{min-width:0;padding:12px 4px}
+.stat b{font-size:clamp(15px,4.5vw,19px)}
+.title{margin:20px 2px 11px}
+.profile{padding-top:3px}
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.menurow{min-height:50px}
+.subpage{display:none}
+.subpage.active{display:block}
+.global-back{margin:12px auto 0;z-index:2}
+nav{
+ height:calc(72px + env(safe-area-inset-bottom));
+ padding:5px 0 env(safe-area-inset-bottom);
+ background:rgba(29,29,29,.98);backdrop-filter:blur(14px);
+ border-top:1px solid rgba(255,202,53,.14)
+}
+nav button{min-width:0;gap:4px;padding:4px 1px}
+nav button span{font-size:21px;line-height:1.2}
+nav button.active{background:linear-gradient(180deg,rgba(255,202,53,.13),rgba(255,202,53,.035));border-radius:15px;margin:4px}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(max-width:360px){
+ header{padding-left:16px;padding-right:16px}
+ .page{padding-left:13px!important;padding-right:13px!important}
+ .section-heading h2{font-size:21px}
+ .refhero h2{font-size:22px}
+}
+
 </style></head>
 <body><div class="app">
 <header><div class="top"><div class="brand">ABM <span>LOOTS</span></div><div class="tag">OFFICIAL APP</div></div><div class="greet">WELCOME BACK</div><div class="headline" id="welcome">Earn more. Keep growing.</div></header>
@@ -220,10 +287,10 @@ body{background-color:#101010}
  <div class="menurow" onclick="openSub('history')">Withdrawal History <span>›</span></div><div class="menurow" onclick="openSub('edit')">Edit Profile <span>›</span></div><div class="menurow" onclick="openSub('payment')">Payment Methods <span>›</span></div><div class="menurow" onclick="openSub('help')">Help & Support <span>›</span></div>
  </div></section>
 <section class="page" id="sub">
- <div id="sub-history" class="subpage"><button class="back" onclick="goBack()">← Profile</button><div class="title">Withdrawal History</div><div class="card" id="profileWithdrawHistory"><p class="muted">No withdrawal history yet.</p></div></div>
- <div id="sub-edit" class="subpage"><button class="back" onclick="goBack()">← Profile</button><div class="title">Edit Profile</div><div class="card"><div class="field"><label>DISPLAY NAME</label><input id="editName" maxlength="40" placeholder="Your name"></div><div class="field"><label>USERNAME</label><input id="editUsername" maxlength="32" placeholder="Telegram username"></div><button class="btn" onclick="saveProfile()">SAVE PROFILE</button></div></div>
- <div id="sub-payment" class="subpage"><button class="back" onclick="goBack()">← Back</button><div class="title">Payment Methods</div><div class="card"><div id="savedMethods"></div><button class="outline" onclick="showAddMethod()">＋ Add New Payment Method</button><div id="addMethodForm" style="display:none;margin-top:14px"><div class="field"><label>PAYMENT TYPE</label><select id="methodType" onchange="toggleMethodFields()"><option value="UPI">UPI ID</option><option value="BANK">Bank Account</option></select></div><div id="upiFields"><div class="field"><label>UPI ID</label><input id="upiId" placeholder="name@upi"></div></div><div id="bankFields" style="display:none"><div class="field"><label>ACCOUNT HOLDER NAME</label><input id="holderName" placeholder="Account holder name"></div><div class="field"><label>ACCOUNT NUMBER</label><input id="accountNumber" inputmode="numeric" placeholder="Account number"></div><div class="field"><label>IFSC CODE</label><input id="ifsc" maxlength="11" placeholder="ABCD0123456"></div></div><button class="btn" onclick="saveMethod()">SAVE PAYMENT METHOD</button></div></div><p class="muted">Demo only: details are stored in this browser. Connect a secure backend before using real payment information.</p></div>
- <div id="sub-help" class="subpage"><button class="back" onclick="goBack()">← Profile</button><div class="title">Help & Support</div><div class="card"><h3>Need assistance?</h3><p class="muted">Contact the official ABM LOOTS Telegram channel for updates and support.</p><div class="muted" style="margin:10px 0">Telegram support: <b>@ABMloots</b></div><button class="btn" onclick="window.open('https://t.me/ABMloots','_blank')">OPEN TELEGRAM SUPPORT</button></div></div>
+ <div id="sub-history" class="subpage"><div class="title">Withdrawal History</div><div class="card" id="profileWithdrawHistory"><p class="muted">No withdrawal history yet.</p></div></div>
+ <div id="sub-edit" class="subpage"><div class="title">Edit Profile</div><div class="card"><div class="field"><label>DISPLAY NAME</label><input id="editName" maxlength="40" placeholder="Your name"></div><div class="field"><label>USERNAME</label><input id="editUsername" maxlength="32" placeholder="Telegram username"></div><button class="btn" onclick="saveProfile()">SAVE PROFILE</button></div></div>
+ <div id="sub-payment" class="subpage"><div class="title">Payment Methods</div><div class="card"><div id="savedMethods"></div><button class="outline" onclick="showAddMethod()">＋ Add New Payment Method</button><div id="addMethodForm" style="display:none;margin-top:14px"><div class="field"><label>PAYMENT TYPE</label><select id="methodType" onchange="toggleMethodFields()"><option value="UPI">UPI ID</option><option value="BANK">Bank Account</option></select></div><div id="upiFields"><div class="field"><label>UPI ID</label><input id="upiId" placeholder="name@upi"></div></div><div id="bankFields" style="display:none"><div class="field"><label>ACCOUNT HOLDER NAME</label><input id="holderName" placeholder="Account holder name"></div><div class="field"><label>ACCOUNT NUMBER</label><input id="accountNumber" inputmode="numeric" placeholder="Account number"></div><div class="field"><label>IFSC CODE</label><input id="ifsc" maxlength="11" placeholder="ABCD0123456"></div></div><button class="btn" onclick="saveMethod()">SAVE PAYMENT METHOD</button></div></div><p class="muted">Demo only: details are stored in this browser. Connect a secure backend before using real payment information.</p></div>
+ <div id="sub-help" class="subpage"><div class="title">Help & Support</div><div class="card"><h3>Need assistance?</h3><p class="muted">Contact the official ABM LOOTS Telegram channel for updates and support.</p><div class="muted" style="margin:10px 0">Telegram support: <b>@ABMloots</b></div><button class="btn" onclick="window.open('https://t.me/ABMloots','_blank')">OPEN TELEGRAM SUPPORT</button></div></div>
 </section>
 <nav><button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>HOME</button><button data-page="earn" onclick="openPage('earn')"><span>⚡</span>EARN</button><button data-page="refer" onclick="openPage('refer')"><span>♧</span>REFER</button><button data-page="history" onclick="openPage('history')"><span>▤</span>HISTORY</button><button data-page="profile" onclick="openPage('profile')"><span>♙</span>PROFILE</button></nav><div class="toast" id="toast"></div>
 </div>
