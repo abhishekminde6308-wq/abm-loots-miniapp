@@ -1,1 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABM LOOTS</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#0b0e14;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:18px;
+}
+.app{max-width:480px;margin:auto}
+.header{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:10px 0 25px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#e8b84c}
+.badge{
+  background:#18251f;color:#6be5a0;
+  padding:8px 12px;border-radius:20px;font-size:12px;
+}
+.welcome{color:#9299a8;font-size:14px;margin-bottom:6px}
+h2{font-size:23px;margin-bottom:20px}
+.balance{
+  background:linear-gradient(135deg,#252b36,#151a23);
+  border:1px solid #3a414d;border-radius:20px;
+  padding:23px;margin-bottom:20px;
+}
+.balance small{color:#aeb5c2}
+.amount{font-size:36px;font-weight:bold;margin:12px 0}
+.balance p{font-size:12px;color:#8f98a8}
+.section-title{font-size:17px;margin:25px 0 14px}
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.card{
+  background:#171c26;border:1px solid #292f3b;
+  padding:18px 14px;border-radius:16px;
+  min-height:115px;
+}
+.icon{font-size:25px;margin-bottom:12px}
+.card b{font-size:14px;display:block;margin-bottom:6px}
+.card small{font-size:11px;color:#9299a8}
+.progress-box{
+  background:#171c26;border:1px solid #292f3b;
+  border-radius:16px;padding:18px;
+}
+.progress-top{display:flex;justify-content:space-between;font-size:13px}
+.track{height:8px;background:#303744;border-radius:10px;margin:15px 0}
+.fill{height:8px;width:60%;background:#e8b84c;border-radius:10px}
+.footer{
+  text-align:center;color:#687181;font-size:11px;
+  padding:30px 0 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo">ABM <span>LOOTS</span></div>
+    <div class="badge">● MEMBER</div>
+  </div>
+
+  <div class="welcome">WELCOME BACK 👋</div>
+  <h2>Your Earning Dashboard</h2>
+
+  <div class="balance">
+    <small>AVAILABLE BALANCE</small>
+    <div class="amount">₹0.00</div>
+    <p>Keep earning with ABM LOOTS</p>
+  </div>
+
+  <div class="section-title">Quick Actions</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🎁</div>
+      <b>Daily Bonus</b>
+      <small>Claim your daily reward</small>
+    </div>
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <b>Refer & Earn</b>
+      <small>Earn ₹6 per invite</small>
+    </div>
+
+    <div class="card">
+      <div class="icon">💰</div>
+      <b>Earning Tricks</b>
+      <small>Explore earning opportunities</small>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎟️</div>
+      <b>Gift Codes</b>
+      <small>Redeem your gift code</small>
+    </div>
+
+    <div class="card">
+      <div class="icon">💸</div>
+      <b>Withdraw</b>
+      <small>Request your withdrawal</small>
+    </div>
+
+    <div class="card">
+      <div class="icon">📜</div>
+      <b>History</b>
+      <small>View your transactions</small>
+    </div>
+  </div>
+
+  <div class="section-title">Referral Milestones</div>
+
+  <div class="progress-box">
+    <div class="progress-top">
+      <b>Next Reward: ₹20</b>
+      <span>0 / 5 Invites</span>
+    </div>
+    <div class="track"><div class="fill" style="width:0%"></div></div>
+    <small style="color:#9299a8">Invite 5 friends to unlock your first bonus.</small>
+  </div>
+
+  <div class="footer">
+    ABM LOOTS © 2026<br>
+    KEEP EARNING BY ABM
+  </div>
+
+</div>
+</body>
+  </html>
