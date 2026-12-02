@@ -34,6 +34,139 @@ header{padding:18px 18px 62px;background:linear-gradient(140deg,#ffcf32,#efa900)
 .global-back button:first-letter{font-size:22px;line-height:12px}
 nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;height:70px;background:#202020;border-top:1px solid #383838;display:grid;grid-template-columns:repeat(5,1fr);z-index:10;padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;background:none;color:#858585;font-size:10px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}nav button span{font-size:19px}nav button.active{color:var(--gold)}
 .back{background:none;border:0;color:var(--gold);font-weight:bold;padding:5px 0 14px;cursor:pointer}.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#333;border:1px solid #555;padding:11px 16px;border-radius:10px;font-size:11px;display:none;z-index:20;max-width:90%;text-align:center}
+
+/* ABM LOOTS premium visual refresh */
+.subpage.active{display:block;animation:pageIn .22s ease-out}
+
+:root{
+ --bg:#101010;--card:#1d1d1d;--line:#37322a;--gold:#ffca35;--gold2:#e8a900;
+ --muted:#a8a8a8;--green:#68d99a;--red:#ff7777;--surface:#242321;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(255,198,41,.13),transparent 38%),
+  radial-gradient(ellipse at 100% 45%,rgba(255,198,41,.045),transparent 32%),
+  var(--bg);
+ color:#fff;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+ padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+.app{max-width:480px;min-height:100vh;overflow:hidden}
+header{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:20px 20px 56px;
+ background:linear-gradient(125deg,#ffd84a 0%,#ffc21c 48%,#e8a000 100%);
+ color:#17130a;border-radius:0 0 30px 30px;
+ box-shadow:0 14px 34px rgba(255,184,0,.12);
+}
+header:after{
+ content:"";position:absolute;z-index:-1;width:240px;height:240px;
+ right:-90px;bottom:-150px;border:1px solid rgba(255,255,255,.24);
+ border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.055),0 0 0 50px rgba(255,255,255,.035);
+}
+.top{align-items:center}
+.brand{font-size:27px;letter-spacing:-1.2px}
+.tag{background:rgba(25,20,8,.12);border:1px solid rgba(25,20,8,.1);padding:9px 13px;font-size:10px;letter-spacing:.7px}
+.greet{margin-top:24px;font-size:11px;font-weight:800;letter-spacing:1.7px;opacity:.72}
+.headline{font-size:25px;line-height:1.2;font-weight:900;margin-top:7px;max-width:330px}
+.page{padding:0 16px;margin-top:-34px;position:relative;z-index:1}
+.page.active{display:block;animation:pageIn .22s ease-out}
+@keyframes pageIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+#home.page.active,#earn.page.active,#refer.page.active,#history.page.active,#profile.page.active{padding-top:0}
+.card,.tile,.level,.refhero,.blind{
+ background:linear-gradient(145deg,rgba(38,37,34,.98),rgba(26,26,26,.98));
+ border:1px solid rgba(255,202,53,.16);
+ border-radius:19px;box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.card{padding:17px;margin-bottom:14px}
+.label,.eyebrow{font-size:10px;letter-spacing:1.6px;color:#b6a16b;font-weight:800}
+.balance{font-size:37px;letter-spacing:-1.2px;color:var(--gold);text-shadow:0 3px 18px rgba(255,198,41,.12)}
+.coin,.tile-icon,.heading-icon{
+ background:linear-gradient(145deg,rgba(255,207,55,.22),rgba(255,177,0,.07));
+ border:1px solid rgba(255,202,53,.2);color:var(--gold);
+ box-shadow:0 5px 16px rgba(255,190,0,.06)
+}
+.title{font-size:17px;font-weight:900;margin:22px 2px 12px;letter-spacing:-.3px}
+.grid{gap:11px}
+.tile{min-height:122px;padding:15px;transition:transform .16s,border-color .16s,box-shadow .16s}
+.tile:active{transform:scale(.975);border-color:rgba(255,202,53,.55)}
+.tile-icon{width:43px;height:43px;border-radius:14px;font-size:23px;margin-bottom:11px}
+.tile b{font-size:14px;letter-spacing:-.2px}
+.tile small{font-size:11px;line-height:1.35}
+.btn{
+ background:linear-gradient(135deg,#ffdc62 0%,#ffc329 52%,#e7a500 100%);
+ color:#1b1608;border:1px solid rgba(255,236,169,.42);
+ border-radius:13px;padding:14px 16px;font-size:13px;letter-spacing:.25px;
+ box-shadow:0 6px 0 #9d7000,0 11px 22px rgba(255,184,0,.13);
+ transition:transform .14s,filter .14s;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #9d7000}
+.btn:disabled{box-shadow:none}
+.outline,.claim{
+ background:rgba(255,199,42,.09);color:var(--gold);
+ border:1px solid rgba(255,199,42,.42);border-radius:11px;
+ padding:11px 13px;font-size:11px;letter-spacing:.2px;
+}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.section-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:4px 2px 18px;margin-top:3px;
+}
+.section-heading h2{font-size:23px;line-height:1.15;margin:6px 0 4px;letter-spacing:-.6px}
+.section-heading p{margin:0;color:var(--muted);font-size:11px}
+.heading-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:23px;flex:none}
+.back{display:inline-flex;align-items:center;gap:7px;color:var(--gold);background:rgba(255,198,41,.07);border:1px solid rgba(255,198,41,.28);border-radius:11px;padding:9px 13px;margin:0 0 12px;font-size:12px}
+.global-back{margin:9px auto 0}
+.global-back button{background:linear-gradient(135deg,#302819,#211e18);border:1px solid rgba(255,202,53,.35);border-radius:12px;box-shadow:0 6px 18px #0005}
+.dicebox{padding:22px 17px}
+.dice{width:104px;height:104px;border-radius:27px;box-shadow:0 10px 24px rgba(255,190,0,.15);border:1px solid rgba(255,255,255,.3)}
+.refhero{padding:19px;background:linear-gradient(135deg,#332b19,#211f1b 72%);border-color:rgba(255,202,53,.3)}
+.refhero h2{font-size:29px;letter-spacing:-.8px}
+.refurl{border:1px solid #49402b;background:#151515;padding:14px;border-radius:11px}
+.stats{gap:9px;margin:13px 0 16px}
+.stat{background:linear-gradient(145deg,#242321,#1a1a1a);border:1px solid #39352c;border-radius:14px;padding:13px 4px;box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.stat b{font-size:18px;color:var(--gold)}
+.stat small{font-size:9px;letter-spacing:.4px}
+.level{padding:15px;margin-bottom:10px;border-radius:16px}
+.leveltop b{font-size:12px;line-height:1.45}
+.reward{font-size:18px}
+.bar{height:7px;background:#3b3934;border-radius:20px}
+.bar i{background:linear-gradient(90deg,#e6a900,#ffdc61);border-radius:20px;box-shadow:0 0 12px #ffc62955}
+.blind{background:linear-gradient(145deg,#3a2e17,#211f1b);border-color:#84651e;padding:20px}
+.tabs{gap:9px}
+.tab{background:#242321;border:1px solid #3a352b;color:#aaa;border-radius:12px;padding:13px;font-size:12px}
+.tab.active{background:linear-gradient(135deg,#443619,#2c2517);border-color:#b48a24;color:var(--gold)}
+.item{padding:14px 0;border-color:#37332b}
+.method{background:#201f1c;border-color:#3b362b;border-radius:14px;padding:13px}
+.method.selected{background:#302817;border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,198,41,.07)}
+.field input,.field select{
+ background:#151515;border:1px solid #4a4332;border-radius:12px;padding:14px;
+ font-size:13px;color:#fff;min-height:46px;
+}
+.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,198,41,.09)}
+.rules{background:rgba(255,198,41,.07);border:1px solid rgba(255,198,41,.2);border-radius:13px;padding:14px}
+.profile{padding:22px 17px}
+.avatar{width:90px;height:90px;box-shadow:0 0 0 6px rgba(255,198,41,.06),0 9px 24px #0006}
+.pname{font-size:21px}
+.profile-balance{background:linear-gradient(135deg,#382d17,#211e18);border-color:#72571e;padding:17px;border-radius:15px}
+.menurow{padding:17px 3px;font-size:13px;font-weight:700}
+.menurow:active{color:var(--gold)}
+.menurow span:last-child{font-size:23px}
+.empty-state{text-align:center;padding:24px 18px}
+.empty-icon{width:55px;height:55px;margin:0 auto 13px;display:grid;place-items:center;border-radius:18px;background:rgba(255,198,41,.1);color:var(--gold);font-size:25px}
+.status-pill{display:inline-block;padding:7px 10px;border-radius:20px;background:rgba(255,198,41,.08);border:1px solid rgba(255,198,41,.2);color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.8px}
+nav{
+ height:78px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+ background:rgba(28,28,28,.97);backdrop-filter:blur(18px);
+ border-top:1px solid rgba(255,202,53,.15);
+ box-shadow:0 -10px 28px rgba(0,0,0,.28);
+}
+nav button{font-size:9px;letter-spacing:.5px;gap:4px;border-radius:14px;margin:0 2px}
+nav button span{font-size:22px}
+nav button.active{color:var(--gold);background:linear-gradient(180deg,rgba(255,198,41,.14),rgba(255,198,41,.035))}
+.toast{bottom:calc(90px + env(safe-area-inset-bottom));background:#28251e;border-color:#8b6c24;box-shadow:0 8px 25px #0008;font-size:12px}
+@media(min-width:390px){.page{padding-left:18px;padding-right:18px}.headline{font-size:27px}}
+
 </style></head>
 <body><div class="app">
 <header><div class="top"><div class="brand">ABM <span>LOOTS</span></div><div class="tag">OFFICIAL APP</div></div><div class="greet">WELCOME BACK</div><div class="headline" id="welcome">Earn more. Keep growing.</div></header>
@@ -47,24 +180,24 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;height:70
   <div class="tile" onclick="openPage('withdraw')"><div class="tile-icon">💸</div><b>Withdraw</b><small>Request a payout</small></div>
  </div>
 </section>
-<section class="page" id="daily"><button class="back" onclick="goBack()">← Back</button><div class="card dicebox"><div class="label">DAILY DICE BONUS</div><div class="dice" id="dice">🎲</div><h3 id="diceText">Try your luck today!</h3><p class="muted">Claim one random reward between ₹1 and ₹6 every 24 hours.</p><button class="btn" id="rollBtn" onclick="rollDice()">ROLL THE DICE</button><p class="muted" id="dailyTimer"></p></div></section>
+<section class="page" id="daily"><div class="section-heading"><div><span class="eyebrow">DAILY REWARD</span><h2>Daily Bonus</h2><p>One roll every 24 hours</p></div><div class="heading-icon">🎲</div></div><button class="back" onclick="goBack()">← Back</button><div class="card dicebox"><div class="label">DAILY DICE BONUS</div><div class="dice" id="dice">🎲</div><h3 id="diceText">Try your luck today!</h3><p class="muted">Claim one random reward between ₹1 and ₹6 every 24 hours.</p><button class="btn" id="rollBtn" onclick="rollDice()">ROLL THE DICE</button><p class="muted" id="dailyTimer"></p></div></section>
 <section class="page" id="earn"><div class="title">Earn More</div>
 <div class="card"><div class="balance-row"><div><b>Available earning options</b><div class="muted">Choose an active way to earn on ABM LOOTS.</div></div><div class="coin">⚡</div></div>
 <div class="item"><div><b>Daily Bonus</b><small>One dice reward every 24 hours</small></div><button class="outline" onclick="openPage('daily')">OPEN</button></div>
 <div class="item"><div><b>Referral Rewards</b><small>₹6 per verified invite</small></div><button class="outline" onclick="openPage('refer')">OPEN</button></div>
 <div class="item"><div><b>Gift Codes</b><small>Redeem an official code</small></div><button class="outline" onclick="openPage('gift')">OPEN</button></div></div>
-<div class="title">Tasks & Offers</div><div class="card"><div class="coin" style="margin-bottom:10px">📋</div><b>No active tasks right now</b><p class="muted">New tasks will appear here when ABM LOOTS activates them. Please do not pay anyone to unlock a task.</p><button class="btn" onclick="toast('No active tasks are available right now.')">CHECK TASKS</button></div>
+<div class="title">Tasks & Offers</div><div class="card empty-state"><div class="empty-icon">✦</div><b>No active tasks right now</b><p class="muted">ABM LOOTS has not published any tasks yet. When tasks are activated, they will appear here with clear rewards and instructions.</p><span class="status-pill">● WAITING FOR NEW TASKS</span></div>
 <div class="title">How to earn</div><div class="card"><div class="item"><b>1. Claim your daily bonus</b><span>🎲</span></div><div class="item"><b>2. Invite friends using your referral link</b><span>👥</span></div><div class="item"><b>3. Redeem official gift codes</b><span>🎁</span></div><div class="item"><b>4. Withdraw when balance reaches ₹26</b><span>💸</span></div></div></section>
-<section class="page" id="gift"><button class="back" onclick="goBack()">← Back</button><div class="title">Redeem Gift Code</div><div class="card"><div class="field"><label>ENTER GIFT CODE</label><input id="giftCode" placeholder="Enter your gift code"></div><button class="btn" onclick="redeemGift()">REDEEM CODE</button><p class="muted">Only valid, unused codes issued by ABM LOOTS can be redeemed.</p><div class="rules"><b>Gift code service</b><p>Code verification and balance credit require the secure ABM LOOTS server. This demo will not accept or invent codes, so your balance stays protected.</p></div></div></section>
-<section class="page" id="withdraw"><button class="back" onclick="goBack()">← Back</button><div class="title">Withdraw Funds</div><div class="card"><div class="label">AVAILABLE BALANCE</div><div class="balance" id="withdrawBalance">₹0.00</div></div><div class="title">Select payment method</div><div id="withdrawMethods"></div><button class="outline" onclick="openSub('payment')">＋ Add / Manage UPI & Bank Details</button><div class="card" style="margin-top:12px"><div class="field"><label>WITHDRAWAL AMOUNT (₹)</label><input type="number" id="withdrawAmount" min="26" placeholder="Minimum ₹26"></div><button class="btn" onclick="submitWithdrawal()">SUBMIT WITHDRAWAL REQUEST</button><div class="rules"><b>Withdrawal Rules</b><p>• Minimum withdrawal: ₹26<br>• Withdrawal hours: 9:00 AM – 9:00 PM<br>• Daily request limit: 3<br>• All requests are subject to admin approval.</p></div></div></section>
-<section class="page" id="refer"><button class="back" onclick="goBack()">← Back</button><div class="refhero"><div class="label">REFER & EARN</div><h2>₹6 Per Verified Invite</h2><div class="muted">Invite friends. Earn when they join and complete channel verification.</div><div class="refurl" id="refLink">Open through Telegram bot to load your referral link</div><div style="display:flex;gap:8px"><button class="btn" onclick="copyRef()">COPY LINK</button><button class="outline" onclick="shareRef()">SHARE</button></div></div>
+<section class="page" id="gift"><div class="section-heading"><div><span class="eyebrow">SPECIAL REWARDS</span><h2>Gift Codes</h2><p>Redeem an official ABM LOOTS code</p></div><div class="heading-icon">🎁</div></div><button class="back" onclick="goBack()">← Back</button><div class="title">Redeem Gift Code</div><div class="card"><div class="field"><label>ENTER GIFT CODE</label><input id="giftCode" placeholder="Enter your gift code"></div><button class="btn" onclick="redeemGift()">REDEEM CODE</button><p class="muted">Only valid, unused codes issued by ABM LOOTS can be redeemed.</p><div class="rules"><b>Gift code service</b><p>Code verification and balance credit require the secure ABM LOOTS server. This demo will not accept or invent codes, so your balance stays protected.</p></div></div></section>
+<section class="page" id="withdraw"><div class="section-heading"><div><span class="eyebrow">WALLET</span><h2>Withdraw Funds</h2><p>Choose a saved payout method</p></div><div class="heading-icon">↗</div></div><button class="back" onclick="goBack()">← Back</button><div class="title">Available balance</div><div class="card"><div class="label">AVAILABLE BALANCE</div><div class="balance" id="withdrawBalance">₹0.00</div></div><div class="title">Select payment method</div><div id="withdrawMethods"></div><button class="outline" onclick="openSub('payment')">＋ Add / Manage UPI & Bank Details</button><div class="card" style="margin-top:12px"><div class="field"><label>WITHDRAWAL AMOUNT (₹)</label><input type="number" id="withdrawAmount" min="26" placeholder="Minimum ₹26"></div><button class="btn" onclick="submitWithdrawal()">SUBMIT WITHDRAWAL REQUEST</button><div class="rules"><b>Withdrawal Rules</b><p>• Minimum withdrawal: ₹26<br>• Withdrawal hours: 9:00 AM – 9:00 PM<br>• Daily request limit: 3<br>• All requests are subject to admin approval.</p></div></div></section>
+<section class="page" id="refer"><div class="section-heading"><div><span class="eyebrow">GROW WITH ABM</span><h2>Refer & Earn</h2><p>Invite friends and unlock rewards</p></div><div class="heading-icon">👥</div></div><button class="back" onclick="goBack()">← Back</button><div class="refhero"><div class="label">REFER & EARN</div><h2>₹6 Per Verified Invite</h2><div class="muted">Invite friends. Earn when they join and complete channel verification.</div><div class="refurl" id="refLink">Open through Telegram bot to load your referral link</div><div style="display:flex;gap:8px"><button class="btn" onclick="copyRef()">COPY LINK</button><button class="outline" onclick="shareRef()">SHARE</button></div></div>
  <div class="stats"><div class="stat"><b id="verifiedCount">0</b><small>VERIFIED</small></div><div class="stat"><b id="pendingCount">0</b><small>PENDING</small></div><div class="stat"><b id="refEarned">₹0</b><small>REFERRAL EARNED</small></div></div>
  <div class="title">Referral Tracker</div><div class="card" id="tracker"><p class="muted">No referrals to show yet. Referral statuses will appear here after backend connection.</p></div>
  <div class="title">Referral Milestones</div><p class="muted">Each level can be claimed once. After any milestone claim, the next claim unlocks after 24 hours.</p><div id="milestones"></div>
  <div class="blind"><div class="box">🎁</div><h3>LEVEL 9 · BLIND BOX</h3><p class="muted">Unlock at 130 verified referrals. Random reward ₹100–₹200.</p><div class="reward" id="blindReward">₹100–₹200</div><button class="claim" id="blindClaim" onclick="claimMilestone(9)">CLAIM BLIND BOX</button><p class="muted" id="blindTimer"></p></div>
 </section>
-<section class="page" id="history"><div class="title">Transaction History</div><div class="tabs"><button class="tab active" id="wTab" onclick="showHistory('withdraw')">Withdrawals</button><button class="tab" id="eTab" onclick="showHistory('earn')">Earnings</button></div><div class="card"><div id="historyList"><p class="muted">No withdrawal history yet.</p></div></div></section>
-<section class="page" id="profile"><div class="card profile"><div class="avatar">👑</div><div class="pname" id="profileName">ABM LOOTS Member</div><div class="pid" id="profileId">Telegram ID: Not available</div><div class="profile-balance"><div class="label">AVAILABLE BALANCE</div><h2 id="profileBalance">₹0.00</h2></div></div><div class="stats"><div class="stat"><b id="totalEarned">₹0</b><small>TOTAL EARNINGS</small></div><div class="stat"><b id="totalWithdrawn">₹0</b><small>WITHDRAWN</small></div><div class="stat"><b id="totalReferrals">0</b><small>REFERRALS</small></div></div><div class="title">My Account</div><div class="card">
+<section class="page" id="history"><div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Transaction History</h2><p>Track your earnings and withdrawal requests</p></div><div class="heading-icon">▤</div></div><div class="tabs"><button class="tab active" id="wTab" onclick="showHistory('withdraw')">Withdrawals</button><button class="tab" id="eTab" onclick="showHistory('earn')">Earnings</button></div><div class="card"><div id="historyList"><p class="muted">No withdrawal history yet.</p></div></div></section>
+<section class="page" id="profile"><div class="section-heading"><div><span class="eyebrow">ACCOUNT CENTRE</span><h2>My Profile</h2><p>Manage your ABM LOOTS account</p></div><div class="heading-icon">♙</div></div><div class="card profile"><div class="avatar">👑</div><div class="pname" id="profileName">ABM LOOTS Member</div><div class="pid" id="profileId">Telegram ID: Not available</div><div class="profile-balance"><div class="label">AVAILABLE BALANCE</div><h2 id="profileBalance">₹0.00</h2></div></div><div class="stats"><div class="stat"><b id="totalEarned">₹0</b><small>TOTAL EARNINGS</small></div><div class="stat"><b id="totalWithdrawn">₹0</b><small>WITHDRAWN</small></div><div class="stat"><b id="totalReferrals">0</b><small>REFERRALS</small></div></div><div class="title">My Account</div><div class="card">
  <div class="menurow" onclick="openSub('history')">Withdrawal History <span>›</span></div><div class="menurow" onclick="openSub('edit')">Edit Profile <span>›</span></div><div class="menurow" onclick="openSub('payment')">Payment Methods <span>›</span></div><div class="menurow" onclick="openSub('help')">Help & Support <span>›</span></div>
  </div></section>
 <section class="page" id="sub">
@@ -89,9 +222,16 @@ function updateBackUI(){let onSubPage=currentPage==='sub'&&!!currentSub;globalBa
 function renderPage(id,sub=''){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.subpage').forEach(p=>p.classList.remove('active'));if(sub)document.getElementById('sub-'+sub).classList.add('active');currentPage=id;currentSub=sub;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelector('nav').style.display=id==='sub'?'none':'grid';updateBackUI();if(id==='refer')renderMilestones();if(id==='history')showHistory('withdraw');if(id==='withdraw')renderWithdrawMethods();if(id==='sub'&&sub==='history')renderProfileWithdrawalHistory();window.scrollTo(0,0)}
 function openPage(id){if(currentPage!==id||currentSub){pageStack.push({page:id,sub:''});history.pushState({abm:true},'','#'+id)}renderPage(id)}
 function openSub(id){pageStack.push({page:'sub',sub:id});history.pushState({abm:true},'','#sub-'+id);renderPage('sub',id);if(id==='payment')renderMethods();if(id==='edit'){editName.value=data.name;editUsername.value=data.username}}
-function goBack(){if(pageStack.length>1)pageStack.pop();let p=pageStack[pageStack.length-1]||{page:'home',sub:''};renderPage(p.page,p.sub||'')}
+function goBack(){
+ if(pageStack.length<=1){if(tg?.close)tg.close();else renderPage('home');return}
+ history.back();
+}
 if(tg?.BackButton)tg.BackButton.onClick(()=>goBack());
-window.addEventListener('popstate',()=>{goBack()});
+window.addEventListener('popstate',()=>{
+ if(pageStack.length>1)pageStack.pop();
+ let p=pageStack[pageStack.length-1]||{page:'home',sub:''};
+ renderPage(p.page,p.sub||'');
+});
 history.replaceState({abm:true},'','#app');history.pushState({abm:true},'','#home');
 window.addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='Backspace')&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();goBack()}});
 function addEarning(amount,label){data.balance+=amount;data.earned+=amount;data.earnings.unshift({label,amount,date:new Date().toLocaleString(),status:'Credited'});save()}
