@@ -6,19 +6,22 @@
 <meta name="theme-color" content="#171717">
 <title>ABM LOOTS</title>
 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
  background:#171717;
  color:#fff;
- font-family:Arial, sans-serif;
+ font-family:Arial,sans-serif;
  padding:0 0 100px;
 }
 
 .app{max-width:480px;margin:auto}
 
 /* HEADER */
+
 .hero{
  background:linear-gradient(145deg,#ffcf32,#f4ad00);
  color:#171717;
@@ -53,12 +56,14 @@ body{
 .heading{font-size:26px;font-weight:800;margin-top:6px}
 
 /* MAIN */
+
 .content{
  padding:0 18px;
  margin-top:-48px;
 }
 
 /* BALANCE */
+
 .balance{
  background:#242424;
  border:1px solid #363636;
@@ -106,9 +111,8 @@ body{
 }
 
 /* SECTION */
-.section{
- margin-top:28px;
-}
+
+.section{margin-top:28px}
 
 .section-heading{
  display:flex;
@@ -128,6 +132,7 @@ body{
 }
 
 /* ACTIONS */
+
 .actions{
  display:grid;
  grid-template-columns:1fr 1fr;
@@ -154,10 +159,7 @@ body{
  margin-bottom:17px;
 }
 
-.action h4{
- font-size:15px;
- margin-bottom:7px;
-}
+.action h4{font-size:15px;margin-bottom:7px}
 
 .action p{
  color:#999;
@@ -174,6 +176,7 @@ body{
 }
 
 /* REFERRAL */
+
 .referral{
  background:#252525;
  border:1px solid #373737;
@@ -193,10 +196,7 @@ body{
  margin:12px 0;
 }
 
-.dot{
- color:#f7bd22;
- margin-right:8px;
-}
+.dot{color:#f7bd22;margin-right:8px}
 
 .link-box{
  display:flex;
@@ -233,6 +233,7 @@ body{
 }
 
 /* MILESTONES */
+
 .milestones{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -267,7 +268,246 @@ body{
  margin-top:9px;
 }
 
-/* BOTTOM NAV */
+/* PROFILE */
+
+#profilePage{
+ display:none;
+ padding:0 18px;
+ margin-top:-48px;
+}
+
+.profile-card{
+ background:#242424;
+ border:1px solid #383838;
+ border-radius:21px;
+ padding:23px 18px;
+ text-align:center;
+}
+
+.avatar{
+ width:94px;
+ height:94px;
+ margin:0 auto 13px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#554014,#292014);
+ border:3px solid #f8c12d;
+ display:grid;
+ place-items:center;
+ font-size:49px;
+ box-shadow:0 0 22px rgba(255,194,29,.15);
+}
+
+.profile-name{
+ font-size:21px;
+ font-weight:800;
+}
+
+.profile-id{
+ color:#999;
+ font-size:12px;
+ margin-top:7px;
+}
+
+.verified{
+ display:inline-block;
+ margin-top:12px;
+ padding:6px 13px;
+ background:#263c2c;
+ color:#70d68a;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.profile-balance{
+ margin-top:20px;
+ background:#302b20;
+ border:1px solid #55431d;
+ border-radius:15px;
+ padding:17px;
+}
+
+.profile-balance small{
+ color:#c8b17a;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.profile-balance h2{
+ color:#ffcb38;
+ font-size:30px;
+ margin-top:8px;
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-top:15px;
+}
+
+.stat{
+ background:#252525;
+ border:1px solid #373737;
+ border-radius:13px;
+ padding:14px 5px;
+ text-align:center;
+}
+
+.stat b{
+ display:block;
+ color:#f7c12e;
+ font-size:17px;
+}
+
+.stat span{
+ display:block;
+ color:#999;
+ font-size:10px;
+ margin-top:7px;
+}
+
+/* PROFILE MENU */
+
+.profile-section{
+ margin-top:23px;
+}
+
+.profile-section h3{
+ font-size:16px;
+ margin-bottom:12px;
+}
+
+.menu-card{
+ background:#252525;
+ border:1px solid #373737;
+ border-radius:15px;
+ overflow:hidden;
+}
+
+.menu-row{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:16px;
+ border-bottom:1px solid #373737;
+ cursor:pointer;
+}
+
+.menu-row:last-child{border-bottom:0}
+
+.menu-icon{
+ width:39px;
+ height:39px;
+ background:#393020;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ font-size:19px;
+}
+
+.menu-text{flex:1}
+
+.menu-text b{
+ display:block;
+ font-size:13px;
+}
+
+.menu-text small{
+ display:block;
+ color:#999;
+ font-size:10px;
+ margin-top:5px;
+}
+
+.menu-arrow{
+ color:#f8c12d;
+ font-size:21px;
+}
+
+/* EDIT FORM */
+
+.form-card{
+ background:#252525;
+ border:1px solid #373737;
+ border-radius:15px;
+ padding:17px;
+}
+
+.field{margin-bottom:15px}
+
+.field label{
+ display:block;
+ color:#aaa;
+ font-size:11px;
+ margin-bottom:8px;
+}
+
+.field input{
+ width:100%;
+ padding:13px;
+ background:#191919;
+ border:1px solid #414141;
+ border-radius:10px;
+ color:#fff;
+ outline:none;
+ font-size:13px;
+}
+
+.field input:focus{
+ border-color:#eeb82c;
+}
+
+.field input:disabled{
+ color:#888;
+}
+
+.save-btn{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:11px;
+ background:linear-gradient(135deg,#ffcf32,#efa900);
+ color:#171717;
+ font-size:14px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.save-status{
+ color:#7cdb91;
+ text-align:center;
+ font-size:11px;
+ margin-top:10px;
+}
+
+/* EMPTY HISTORY */
+
+.empty-history{
+ background:#252525;
+ border:1px solid #373737;
+ border-radius:15px;
+ padding:25px 15px;
+ text-align:center;
+}
+
+.empty-history div{
+ font-size:32px;
+ margin-bottom:12px;
+}
+
+.empty-history b{font-size:14px}
+
+.empty-history p{
+ color:#999;
+ font-size:11px;
+ margin-top:7px;
+}
+
+/* NAV */
+
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -289,6 +529,7 @@ body{
  text-align:center;
  font-size:10px;
  font-weight:600;
+ cursor:pointer;
 }
 
 .nav-icon{
@@ -318,7 +559,7 @@ body{
 @media(max-width:350px){
  .amount{font-size:30px}
  .hero{padding-left:17px;padding-right:17px}
- .content{padding:0 12px}
+ .content,#profilePage{padding-left:12px;padding-right:12px}
 }
 </style>
 </head>
@@ -327,23 +568,27 @@ body{
 
 <div class="app">
 
+<!-- HEADER -->
+
 <header class="hero">
  <div class="top">
   <div class="logo">ABM <span>LOOTS</span></div>
   <div class="faq">❔ FAQ</div>
  </div>
 
- <div class="welcome">WELCOME TO</div>
- <div class="heading">Plus Rewards</div>
+ <div class="welcome" id="welcomeText">WELCOME TO</div>
+ <div class="heading" id="pageHeading">Plus Rewards</div>
 </header>
 
-<main class="content">
+<!-- HOME PAGE -->
+
+<main class="content" id="homePage">
 
  <section class="balance">
   <div class="balance-top">
    <div>
     <div class="label">AVAILABLE BALANCE</div>
-    <div class="amount">₹0.00</div>
+    <div class="amount" id="homeBalance">₹0.00</div>
    </div>
    <div class="coin">₹</div>
   </div>
@@ -354,7 +599,7 @@ body{
   </div>
  </section>
 
- <section class="section">
+ <section class="section" id="earn">
   <div class="section-heading">
    <h3>Explore & Earn</h3>
    <span>VIEW ALL ›</span>
@@ -393,7 +638,7 @@ body{
   </div>
  </section>
 
- <section class="section">
+ <section class="section" id="refer">
   <div class="section-heading">
    <h3>Referral Rewards</h3>
    <span>DETAILS ›</span>
@@ -455,34 +700,382 @@ body{
 
 </main>
 
+<!-- PROFILE PAGE -->
+
+<main id="profilePage">
+
+ <section class="profile-card">
+
+  <div class="avatar">👑</div>
+
+  <div class="profile-name" id="profileName">ABM Member</div>
+
+  <div class="profile-id" id="profileId">Telegram ID: Not connected</div>
+
+  <div class="verified">✓ ACTIVE MEMBER</div>
+
+  <div class="profile-balance">
+   <small>AVAILABLE BALANCE</small>
+   <h2 id="profileBalance">₹0.00</h2>
+  </div>
+
+ </section>
+
+ <!-- ACCOUNT STATS -->
+
+ <section class="stats">
+
+  <div class="stat">
+   <b>₹0</b>
+   <span>Total Earnings</span>
+  </div>
+
+  <div class="stat">
+   <b>₹0</b>
+   <span>Withdrawals</span>
+  </div>
+
+  <div class="stat">
+   <b>0</b>
+   <span>Referrals</span>
+  </div>
+
+ </section>
+
+ <!-- ACCOUNT MENU -->
+
+ <section class="profile-section">
+
+  <h3>My Account</h3>
+
+  <div class="menu-card">
+
+   <div class="menu-row" onclick="showHistory()">
+    <div class="menu-icon">📋</div>
+    <div class="menu-text">
+     <b>Withdrawal History</b>
+     <small>View your previous withdrawal records</small>
+    </div>
+    <div class="menu-arrow">›</div>
+   </div>
+
+   <div class="menu-row" onclick="scrollToSection('editSection')">
+    <div class="menu-icon">✏️</div>
+    <div class="menu-text">
+     <b>Edit Profile</b>
+     <small>Update your personal information</small>
+    </div>
+    <div class="menu-arrow">›</div>
+   </div>
+
+   <div class="menu-row" onclick="scrollToSection('paymentSection')">
+    <div class="menu-icon">🏦</div>
+    <div class="menu-text">
+     <b>Payment Methods</b>
+     <small>Manage UPI and bank details</small>
+    </div>
+    <div class="menu-arrow">›</div>
+   </div>
+
+   <div class="menu-row" onclick="openHelp()">
+    <div class="menu-icon">🆘</div>
+    <div class="menu-text">
+     <b>Help & Support</b>
+     <small>Get assistance from our team</small>
+    </div>
+    <div class="menu-arrow">›</div>
+   </div>
+
+  </div>
+
+ </section>
+
+ <!-- EDIT PROFILE -->
+
+ <section class="profile-section" id="editSection">
+
+  <h3>✏️ Edit Profile</h3>
+
+  <div class="form-card">
+
+   <div class="field">
+    <label>DISPLAY NAME</label>
+    <input type="text" id="editName" placeholder="Enter your name">
+   </div>
+
+   <div class="field">
+    <label>TELEGRAM USERNAME</label>
+    <input type="text" id="editUsername" placeholder="@username">
+   </div>
+
+   <button class="save-btn" onclick="saveProfile()">
+    SAVE PROFILE
+   </button>
+
+   <div class="save-status" id="profileStatus"></div>
+
+  </div>
+
+ </section>
+
+ <!-- PAYMENT METHODS -->
+
+ <section class="profile-section" id="paymentSection">
+
+  <h3>🏦 Payment Methods</h3>
+
+  <div class="form-card">
+
+   <div class="field">
+    <label>UPI ID</label>
+    <input type="text" id="upiInput" placeholder="example@upi">
+   </div>
+
+   <div class="field">
+    <label>BANK ACCOUNT HOLDER NAME</label>
+    <input type="text" id="bankName" placeholder="Account holder name">
+   </div>
+
+   <div class="field">
+    <label>ACCOUNT NUMBER</label>
+    <input type="text" id="bankAccount" inputmode="numeric" placeholder="Enter account number">
+   </div>
+
+   <div class="field">
+    <label>IFSC CODE</label>
+    <input type="text" id="bankIFSC" placeholder="Enter IFSC code">
+   </div>
+
+   <button class="save-btn" onclick="savePayments()">
+    SAVE PAYMENT DETAILS
+   </button>
+
+   <div class="save-status" id="paymentStatus"></div>
+
+  </div>
+
+ </section>
+
+ <!-- HISTORY -->
+
+ <section class="profile-section" id="historySection">
+
+  <h3>📋 Withdrawal History</h3>
+
+  <div class="empty-history">
+   <div>📭</div>
+   <b>No Withdrawal Records</b>
+   <p>Your withdrawal transactions will appear here.</p>
+  </div>
+
+ </section>
+
+ <div class="footer">
+  ABM LOOTS<br><br>
+  POWERED BY ABM · © 2026
+ </div>
+
+</main>
+
+<!-- BOTTOM NAV -->
+
 <nav class="bottom-nav">
- <a href="#" class="nav-item active">
+
+ <a class="nav-item active" onclick="showPage('home')">
   <div class="nav-icon">⌂</div>
   Home
  </a>
 
- <a href="#earn" class="nav-item">
+ <a class="nav-item" onclick="showPage('home','earn')">
   <div class="nav-icon">✧</div>
   Earn
  </a>
 
- <a href="#refer" class="nav-item">
+ <a class="nav-item" onclick="showPage('home','refer')">
   <div class="nav-icon">♧</div>
   Refer
  </a>
 
- <a href="#history" class="nav-item">
+ <a class="nav-item" onclick="showPage('profile','historySection')">
   <div class="nav-icon">▤</div>
   History
  </a>
 
- <a href="#profile" class="nav-item">
+ <a class="nav-item" onclick="showPage('profile')">
   <div class="nav-icon">◉</div>
   Profile
  </a>
+
 </nav>
 
 </div>
+
+<script>
+
+/* TELEGRAM USER DATA */
+
+const tg = window.Telegram?.WebApp;
+
+let telegramUser = null;
+
+if(tg){
+ tg.ready();
+ tg.expand();
+ telegramUser = tg.initDataUnsafe?.user || null;
+}
+
+/* USER PROFILE */
+
+const savedProfile = JSON.parse(
+ localStorage.getItem("abm_profile") || "{}"
+);
+
+const defaultName = telegramUser
+ ? [telegramUser.first_name,telegramUser.last_name].filter(Boolean).join(" ")
+ : "ABM Member";
+
+const userName = savedProfile.name || defaultName;
+
+document.getElementById("profileName").textContent = userName;
+document.getElementById("editName").value = savedProfile.name || defaultName;
+
+document.getElementById("profileId").textContent =
+ telegramUser
+ ? "Telegram ID: " + telegramUser.id
+ : "Telegram ID: Not connected";
+
+document.getElementById("editUsername").value =
+ savedProfile.username || (telegramUser?.username ? "@"+telegramUser.username : "");
+
+/* PAYMENT DATA */
+
+const payments = JSON.parse(
+ localStorage.getItem("abm_payments") || "{}"
+);
+
+document.getElementById("upiInput").value = payments.upi || "";
+document.getElementById("bankName").value = payments.bankName || "";
+document.getElementById("bankAccount").value = payments.account || "";
+document.getElementById("bankIFSC").value = payments.ifsc || "";
+
+/* PAGE NAVIGATION */
+
+function showPage(page,target){
+
+ const home = document.getElementById("homePage");
+ const profile = document.getElementById("profilePage");
+
+ home.style.display = page==="home" ? "block" : "none";
+ profile.style.display = page==="profile" ? "block" : "none";
+
+ document.getElementById("welcomeText").textContent =
+ page==="home" ? "WELCOME TO" : "YOUR ACCOUNT";
+
+ document.getElementById("pageHeading").textContent =
+ page==="home" ? "Plus Rewards" : "My Profile";
+
+ document.querySelectorAll(".nav-item").forEach(item=>{
+  item.classList.remove("active");
+ });
+
+ const navItems = document.querySelectorAll(".nav-item");
+
+ if(page==="home"){
+  navItems[target==="earn"?1:target==="refer"?2:0].classList.add("active");
+ }else{
+  navItems[target==="historySection"?3:4].classList.add("active");
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(target){
+  setTimeout(()=>{
+   const el=document.getElementById(target);
+   if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+  },200);
+ }
+}
+
+/* PROFILE SAVE */
+
+function saveProfile(){
+
+ const name=document.getElementById("editName").value.trim();
+ const username=document.getElementById("editUsername").value.trim();
+
+ if(!name){
+  alert("Please enter your name.");
+  return;
+ }
+
+ localStorage.setItem("abm_profile",JSON.stringify({
+  name:name,
+  username:username
+ }));
+
+ document.getElementById("profileName").textContent=name;
+
+ document.getElementById("profileStatus").textContent=
+ "✓ Profile saved successfully!";
+}
+
+/* PAYMENT SAVE */
+
+function savePayments(){
+
+ const upi=document.getElementById("upiInput").value.trim();
+ const bankName=document.getElementById("bankName").value.trim();
+ const account=document.getElementById("bankAccount").value.trim();
+ const ifsc=document.getElementById("bankIFSC").value.trim();
+
+ if(upi && !/^[\w.-]+@[\w.-]+$/.test(upi)){
+  alert("Please enter a valid UPI ID.");
+  return;
+ }
+
+ if(account && !/^\d{6,20}$/.test(account)){
+  alert("Please enter a valid bank account number.");
+  return;
+ }
+
+ if(ifsc && !/^[A-Z]{4}0[A-Z0-9]{6}$/i.test(ifsc)){
+  alert("Please enter a valid IFSC code.");
+  return;
+ }
+
+ localStorage.setItem("abm_payments",JSON.stringify({
+  upi:upi,
+  bankName:bankName,
+  account:account,
+  ifsc:ifsc
+ }));
+
+ document.getElementById("paymentStatus").textContent=
+ "✓ Payment details saved successfully!";
+}
+
+/* HISTORY */
+
+function showHistory(){
+ showPage("profile","historySection");
+}
+
+/* HELP */
+
+function openHelp(){
+ window.open("https://t.me/ABMloots","_blank");
+}
+
+/* SCROLL */
+
+function scrollToSection(id){
+ document.getElementById(id).scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+</script>
 
 </body>
  </html>
