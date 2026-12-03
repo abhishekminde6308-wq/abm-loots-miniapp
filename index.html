@@ -291,7 +291,7 @@ nav button.active{background:linear-gradient(180deg,rgba(255,202,53,.13),rgba(25
 </section>
 <section class="page" id="history"><div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Transaction History</h2><p>Track your earnings and withdrawal requests</p></div><div class="heading-icon">▤</div></div><div class="tabs"><button class="tab active" id="wTab" onclick="showHistory('withdraw')">Withdrawals</button><button class="tab" id="eTab" onclick="showHistory('earn')">Earnings</button></div><div class="card"><div id="historyList"><p class="muted">No withdrawal history yet.</p></div></div></section>
 <section class="page" id="profile"><div class="section-heading"><div><span class="eyebrow">ACCOUNT CENTRE</span><h2>My Profile</h2><p>Manage your ABM LOOTS account</p></div><div class="heading-icon">♙</div></div><div class="card profile"><div class="avatar" id="profileAvatar">👤</div><div class="pname" id="profileName">ABM LOOTS Member</div><div class="pid" id="profileId">Telegram ID: Not available</div><div class="profile-balance"><div class="label">AVAILABLE BALANCE</div><h2 id="profileBalance">₹0.00</h2></div></div><div class="stats"><div class="stat"><b id="totalEarned">₹0</b><small>TOTAL EARNINGS</small></div><div class="stat"><b id="totalWithdrawn">₹0</b><small>WITHDRAWN</small></div><div class="stat"><b id="totalReferrals">0</b><small>REFERRALS</small></div></div><div class="title">My Account</div><div class="card">
- <div class="menurow" onclick="openSub('history')">Withdrawal History <span>›</span></div><div class="menurow" onclick="openSub('edit')">Edit Profile <span>›</span></div><div class="menurow" onclick="openSub('payment')">Payment Methods <span>›</span></div><div class="menurow" onclick="openSub('help')">Help & Support <span>›</span></div><div class="menurow" onclick="openPage('admin');loadAdminPanel()">Admin Panel <span>›</span></div>
+ <div class="menurow" onclick="openSub('history')">Withdrawal History <span>›</span></div><div class="menurow" onclick="openSub('edit')">Edit Profile <span>›</span></div><div class="menurow" onclick="openSub('payment')">Payment Methods <span>›</span></div><div class="menurow" onclick="openSub('help')">Help & Support <span>›</span></div><div class="menurow" id="adminMenuRow" style="display:none" onclick="openPage('admin');loadAdminPanel()">Admin Panel <span>›</span></div>
  </div></section>
 <section class="page" id="sub">
  <div id="sub-history" class="subpage"><div class="title">Withdrawal History</div><div class="card" id="profileWithdrawHistory"><p class="muted">No withdrawal history yet.</p></div></div>
@@ -310,6 +310,18 @@ nav button.active{background:linear-gradient(180deg,rgba(255,202,53,.13),rgba(25
  </div>
  <div class="title">Published Tasks</div><div id="adminTaskList" class="card"><p class="muted">Loading...</p></div>
  <div class="title">User Submissions</div><div id="adminSubmissions" class="card"><p class="muted">Loading...</p></div>
+ <div class="title">Create / Update Gift Code</div><div class="card">
+  <div class="field"><label>GIFT CODE</label><input id="adminGiftCode" maxlength="40" placeholder="e.g. ABM100"></div>
+  <div class="field"><label>REWARD AMOUNT (₹)</label><input id="adminGiftAmount" type="number" min="1" placeholder="Amount"></div>
+  <div class="field"><label>MAXIMUM USES</label><input id="adminGiftUses" type="number" min="1" value="1"></div>
+  <button class="btn" onclick="adminCreateGift()">SAVE GIFT CODE</button>
+ </div>
+ <div class="title">Find / Block User</div><div class="card">
+  <div class="field"><label>TELEGRAM USER ID</label><input id="adminUserId" inputmode="numeric" placeholder="Enter Telegram ID"></div>
+  <button class="outline" onclick="adminFindUser()">SEARCH USER</button><div id="adminUserResult" style="margin-top:12px"></div>
+ </div>
+ <div class="title">Withdrawal Requests</div><div id="adminWithdrawals" class="card"><p class="muted">Loading...</p></div>
+ <button class="outline" style="width:100%;margin:12px 0" onclick="loadAdminPanel()">↻ REFRESH ADMIN DATA</button>
 </section>
 <nav><button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>HOME</button><button data-page="earn" onclick="openPage('earn')"><span>⚡</span>EARN</button><button data-page="refer" onclick="openPage('refer')"><span>♧</span>REFER</button><button data-page="history" onclick="openPage('history')"><span>▤</span>HISTORY</button><button data-page="profile" onclick="openPage('profile')"><span>♙</span>PROFILE</button></nav><div class="toast" id="toast"></div>
 </div>
@@ -323,10 +335,10 @@ const tiers=[{n:5,r:10},{n:15,r:25},{n:35,r:55},{n:70,r:100},{n:150,r:140},{n:20
 const money=n=>'₹'+Number(n||0).toFixed(2);let selectedMethod=0;
 function save(){localStorage.setItem(storeKey,JSON.stringify(data));render()}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2500)}
-let pageStack=[{page:'home',sub:''}],currentPage='home',currentSub='';
+let pageStack=[{page:'home',sub:''}],currentPage='home',currentSub='',adminAuthorized=false;
 function updateBackUI(){let onSubPage=currentPage==='sub'&&!!currentSub;globalBack.style.display=onSubPage?'block':'none';backLabel.textContent='Back to Profile';if(tg?.BackButton){if(onSubPage)tg.BackButton.show();else tg.BackButton.hide()}}
 function renderPage(id,sub=''){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.subpage').forEach(p=>p.classList.remove('active'));if(sub)document.getElementById('sub-'+sub).classList.add('active');currentPage=id;currentSub=sub;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelector('nav').style.display=id==='sub'?'none':'grid';updateBackUI();if(id==='refer')renderMilestones();if(id==='earn')loadTasks();if(id==='history')showHistory('withdraw');if(id==='withdraw')renderWithdrawMethods();if(id==='sub'&&sub==='history')renderProfileWithdrawalHistory();window.scrollTo(0,0)}
-function openPage(id){if(currentPage!==id||currentSub){pageStack.push({page:id,sub:''});history.pushState({abm:true},'','#'+id)}renderPage(id)}
+function openPage(id){if(id==='admin'&&!adminAuthorized){toast('Access denied.');return}if(currentPage!==id||currentSub){pageStack.push({page:id,sub:''});history.pushState({abm:true},'','#'+id)}renderPage(id)}
 function openSub(id){pageStack.push({page:'sub',sub:id});history.pushState({abm:true},'','#sub-'+id);renderPage('sub',id);if(id==='payment')renderMethods();if(id==='edit'){editName.value=data.name;editUsername.value=data.username}}
 function goBack(){
  if(pageStack.length<=1){if(tg?.close)tg.close();else renderPage('home');return}
@@ -409,6 +421,21 @@ async function apiPost(path,payload={}) {
  let result;try{result=await response.json()}catch{throw new Error('Invalid server response')}
  if(!response.ok||!result.ok) throw new Error(result.error||'Request failed');return result;
 }
+
+async function checkAdminAccess(){
+ const row=document.getElementById('adminMenuRow');
+ if(row)row.style.display='none';
+ adminAuthorized=false;
+ try{
+  await apiPost('/admin/stats');
+  adminAuthorized=true;
+  if(row)row.style.display='flex';
+ }catch(e){
+  adminAuthorized=false;
+  if(row)row.remove();
+ }
+}
+
 async function loadTasks(){
  const box=document.getElementById('taskList');if(!box)return;
  try{
@@ -420,7 +447,7 @@ async function loadTasks(){
 function showTaskProof(id){const el=document.getElementById('taskProof'+id);if(el)el.style.display='block';const b=document.getElementById('taskBtn'+id);if(b)b.style.display='none'}
 async function submitTask(id){
  const input=document.getElementById('taskValue'+id),value=input?.value.trim();if(!value){toast('Enter your completion ID or link.');return}
- try{await apiPost('/tasks/complete',{taskId:id,completionValue:value});toast('Completion submitted successfully.');loadTasks()}catch(e){toast(e.message)}
+ try{await apiPost('/tasks/complete',{taskId:id,value:value});toast('Completion submitted successfully.');loadTasks()}catch(e){toast(e.message)}
 }
 async function adminCreateTask(){
  const title=adminTaskTitle.value.trim(),description=adminTaskDescription.value.trim(),taskUrl=adminTaskUrl.value.trim();
@@ -429,12 +456,26 @@ async function adminCreateTask(){
 }
 async function loadAdminPanel(){
  try{
-  const [tasks,subs]=await Promise.all([apiPost('/admin/tasks'),apiPost('/admin/tasks/submissions')]);
-  adminTaskList.innerHTML=tasks.tasks.length?tasks.tasks.map(t=>`<div class="item"><div><b>${esc(t.title)}</b><small>${t.active?'ACTIVE':'PAUSED'}</small></div><button class="outline" onclick="toggleTask(${t.id},${t.active?0:1})">${t.active?'PAUSE':'ACTIVATE'}</button></div>`).join(''):'<p class="muted">No tasks published.</p>';
-  adminSubmissions.innerHTML=subs.submissions.length?subs.submissions.map(x=>`<div class="item" style="display:block"><b>${esc(x.task_title)}</b><small>Telegram ID: ${esc(x.telegram_id)} · @${esc(x.username||'not_set')}</small><p class="muted" style="overflow-wrap:anywhere">${esc(x.completion_value)}</p><small>${esc(x.created_at)}</small></div>`).join(''):'<p class="muted">No submissions yet.</p>';
- }catch(e){adminTaskList.innerHTML=`<p class="muted">${esc(e.message)}</p>`;adminSubmissions.innerHTML=''}
+  const [taskData,withdrawData]=await Promise.all([apiPost('/admin/tasks'),apiPost('/admin/withdrawals')]);
+  adminTaskList.innerHTML=taskData.tasks?.length?taskData.tasks.map(t=>`<div class="item"><div><b>${esc(t.title)}</b><small>${t.active?'ACTIVE':'PAUSED'}</small></div><button class="outline" onclick="toggleTask(${t.id},${t.active?0:1})">${t.active?'PAUSE':'ACTIVATE'}</button></div>`).join(''):'<p class="muted">No tasks published.</p>';
+  adminSubmissions.innerHTML=taskData.submissions?.length?taskData.submissions.map(x=>`<div class="item" style="display:block"><b>${esc(x.title||'Task')}</b><small>Telegram ID: ${esc(x.telegram_id)} · @${esc(x.username||'not_set')}</small><p class="muted" style="overflow-wrap:anywhere">${esc(x.completion_value)}</p><small>${esc(x.created_at)}</small></div>`).join(''):'<p class="muted">No submissions yet.</p>';
+  adminWithdrawals.innerHTML=withdrawData.withdrawals?.length?withdrawData.withdrawals.map(w=>`<div class="item" style="display:block"><b>Withdrawal #${w.id} · ₹${Number(w.amount).toFixed(2)}</b><small>Telegram ID: ${esc(w.telegram_id)} · ${esc(w.method)} · ${esc(w.status)}</small><p class="muted" style="overflow-wrap:anywhere">${esc(typeof w.account_details==='string'?w.account_details:JSON.stringify(w.account_details||{}))}</p><small>${esc(w.created_at)}</small>${w.status==='pending'?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="adminWithdrawalStatus(${w.id},'approved')">APPROVE</button><button class="outline" onclick="adminWithdrawalStatus(${w.id},'rejected')">REJECT</button></div>`:''}</div>`).join(''):'<p class="muted">No withdrawal requests.</p>';
+ }catch(e){adminTaskList.innerHTML=`<p class="muted">${esc(e.message)}</p>`;adminSubmissions.innerHTML='';adminWithdrawals.innerHTML=`<p class="muted">${esc(e.message)}</p>`}
 }
+async function adminCreateGift(){
+ const code=adminGiftCode.value.trim().toUpperCase(),amount=Number(adminGiftAmount.value),maxUses=Number(adminGiftUses.value||1);
+ if(!code||!Number.isInteger(amount)||amount<1||!Number.isInteger(maxUses)||maxUses<1){toast('Enter valid gift code details.');return}
+ try{await apiPost('/admin/gift/create',{code,amount,maxUses});toast('Gift code saved successfully.');adminGiftCode.value='';adminGiftAmount.value='';adminGiftUses.value='1'}catch(e){toast(e.message)}
+}
+async function adminFindUser(){
+ const telegramId=adminUserId.value.trim(),box=document.getElementById('adminUserResult');
+ if(!/^\d+$/.test(telegramId)){toast('Enter a valid Telegram ID.');return}
+ box.innerHTML='<p class="muted">Searching...</p>';
+ try{const r=await apiPost('/admin/users/search',{telegramId});if(!r.user){box.innerHTML='<p class="muted">User not found.</p>';return}const u=r.user;box.innerHTML=`<div class="item" style="display:block"><b>${esc(u.username?'@'+u.username:'ABM LOOTS User')}</b><small>ID: ${esc(u.telegram_id)} · Balance: ₹${Number(u.balance||0).toFixed(2)} · Verified referrals: ${esc(u.verified_referrals)}</small><p class="muted">Status: ${u.blocked?'BLOCKED':'ACTIVE'}</p><button class="btn" onclick="adminBlockUser('${esc(u.telegram_id)}',${u.blocked?0:1})">${u.blocked?'UNBLOCK USER':'BLOCK USER'}</button></div>`}catch(e){box.innerHTML=`<p class="muted">${esc(e.message)}</p>`}
+}
+async function adminBlockUser(telegramId,blocked){try{await apiPost('/admin/users/block',{telegramId,blocked});toast(blocked?'User blocked.':'User unblocked.');adminFindUser()}catch(e){toast(e.message)}}
+async function adminWithdrawalStatus(withdrawalId,status){if(!confirm(`Are you sure you want to ${status} this withdrawal?`))return;try{await apiPost('/admin/withdrawal/status',{withdrawalId,status});toast(`Withdrawal ${status}.`);loadAdminPanel()}catch(e){toast(e.message)}}
 async function toggleTask(taskId,active){try{await apiPost('/admin/tasks/toggle',{taskId,active});toast(active?'Task activated':'Task paused');loadAdminPanel()}catch(e){toast(e.message)}}
 
-refLink.textContent=refUrl();render();showHistory('withdraw');setInterval(()=>{updateDaily();renderMilestones()},1000);
+refLink.textContent=refUrl();render();showHistory('withdraw');checkAdminAccess();setInterval(()=>{updateDaily();renderMilestones()},1000);
 </script></body></html>
